@@ -10,10 +10,11 @@ Welcome to the picobus wiki!
 
 # Message Types
 
+* Connect (CONN): is sent by client to Broker to establish a logic connection. This must be the first message sent to Broker.
 * Subscribe (SUB): is sent by a client to Broker to establish a new subscription for a specific topic. Broker sends published data to subscribing clients.
 * Publish (PUB): is sent by a client to Broker for a given topic, which then is forwarded to any subscribers of that topic.
 * Unsubscribe (UNSUB): is sent by a client to Broker to unsubscribe from the given topic. Broker then does not send any messages for the respective topic to the unsubscribing client.
-* Auth request (AUTHREQ): sent by Broker to a client to ask for authentication credentials (only if authentication enabled).
+* Auth request (AUTHREQ): sent by Broker to a client to ask for authentication credentials (if required), or inform client that no authentication is required.
 * Authentication reply (AUTH): sent by client to Broker as reply to a Auth request, containing the client's authentication.
 * Data (DATA): sent by Broker to subscribed clients to forward an application-layer message
 * Acknowledgement (ACK): sent by Broker to publishing client as reply to a PUB message. Either is a positive confirmation that a PUB message was received and processed, or a negative conformation in case of an error (e.g. because Broker had to drop message).
@@ -23,13 +24,13 @@ Welcome to the picobus wiki!
 The following structure holds true for all messages exchanged between Broker and clients:
 
 * Field 0 (uint8): protocol version
-* Field 1 (int8): message type identifier (PUB, SUB, UNSUB, AUTHREQ, AUTH, DATA, ACK)
+* Field 1 (int8): message type identifier (PUB, SUB, UNSUB, AUTHREQ, AUTH, DATA, ACK, CONN)
 * Field 2 (uint32): payload size (in bytes)
 * Payload Data (binary) whose format depends on the message type
 
-# Authentication (optional)
+# Authentication
 
-Clients may need to authenticate against Broker before being allowed to send any message to the broker. If required, Broker sends AUTHREQ message to connecting client. Client then is expected to answer with a a AUTH message containing the credentials according the AUTHREQ message. If client does not answer with correct AUTH message, Broker automatically terminates the connection to the client. The same is true if client fails to answer within a certain timeout.
+Clients may need to authenticate against Broker before being allowed to send any message to the broker. Broker sends AUTHREQ message to connecting client (after successful processing of initial CONN message). If authentication IS required, client then is expected to answer with an AUTH message containing the credentials according the AUTHREQ message. If client does not answer with correct AUTH message, Broker automatically terminates the connection to the client. The same is true if client fails to answer within a certain timeout.
 
 # Security
 
