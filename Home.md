@@ -23,7 +23,7 @@ Welcome to the picobus wiki!
 The following structure holds true for all messages exchanged between Broker and clients:
 
 * Field 0 (uint8): protocol version
-* Field 1 (int8): message type identifier (PUB, SUB, UNSUB, AUTHREQ, AUTH, DATA)
+* Field 1 (int8): message type identifier (PUB, SUB, UNSUB, AUTHREQ, AUTH, DATA, ACK)
 * Field 2 (uint32): payload size (in bytes)
 * Payload Data (binary) whose format depends on the message type
 
