@@ -34,3 +34,7 @@ Clients may need to authenticate against Broker before being allowed to send any
 # Security
 
 Encryption/decryption of data exchanged between Broker and clients is outside scope of this specification for now and likely to be implemented in future versions of picobus, e.g. by running mTLS over the Unix Domain Socket.
+
+# Client Identification
+
+Each client is uniquely identified by a Client Identifier (string). Two clients are not allowed to use the same Client Identifier. If two clients use the same identifier, second client's connection attempt is rejected. Client Identifiers are used in DATA messages to denote the original sending client.
