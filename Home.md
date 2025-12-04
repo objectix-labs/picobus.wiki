@@ -13,8 +13,8 @@ Welcome to the picobus wiki!
 * Subscribe (SUB): is sent by a client to Broker to establish a new subscription for a specific topic. Broker sends published data to subscribing clients.
 * Publish (PUB): is sent by a client to Broker for a given topic, which then is forwarded to any subscribers of that topic.
 * Unsubscribe (UNSUB): is sent by a client to Broker to unsubscribe from the given topic. Broker then does not send any messages for the respective topic to the unsubscribing client.
-# Auth request (AUTHREQ): sent by Broker to a client to ask for authentication credentials (only if authentication enabled).
-# Authentication reply (AUTH): sent by client to Broker as reply to a Auth request, containing the client's authentication.
+* Auth request (AUTHREQ): sent by Broker to a client to ask for authentication credentials (only if authentication enabled).
+* Authentication reply (AUTH): sent by client to Broker as reply to a Auth request, containing the client's authentication.
 * Data (DATA): sent by Broker to subscribed clients to forward an application-layer message
 
 # Envelope
