@@ -16,6 +16,7 @@ Welcome to the picobus wiki!
 * Auth request (AUTHREQ): sent by Broker to a client to ask for authentication credentials (only if authentication enabled).
 * Authentication reply (AUTH): sent by client to Broker as reply to a Auth request, containing the client's authentication.
 * Data (DATA): sent by Broker to subscribed clients to forward an application-layer message
+* Acknowledgement (ACK): sent by Broker to publishing client as reply to a PUB message. Either is a positive confirmation that a PUB message was received and processed, or a negative conformation in case of an error (e.g. because Broker had to drop message).
 
 # Envelope
 
